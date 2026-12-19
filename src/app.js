@@ -23,7 +23,7 @@ function createApp({ MoPRepository, partiesRepository }) {
     const partiesService = createPartiesService({ partiesRepository });
     const partiesController = createPartiesController(partiesService);
 
-    app.use("/api/sejm/poslowie", createMoPRouter(MoPController));
+    app.use("/api/poslowie", createMoPRouter(MoPController));
     app.use("/api/partie", createPartiesRouter(partiesController));
 
     app.use(notFound);

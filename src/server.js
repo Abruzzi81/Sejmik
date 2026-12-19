@@ -7,17 +7,26 @@ const { MoPRepository } = createInMemoryMoPRepository({
         {
             id: 1,
             name: "Jarosław Kaczyński",
-            club: "PiS"
+            party: "PiS",
+            constituency: 1,
+            province: "Małopolska",
+            voteCount: 50
         },
         {
             id: 2,
             name: "Donald Tusk",
-            club: "PO"
+            party: "PO",
+            constituency: 14,
+            province: "Wielkopolska",
+            voteCount: 40
         },
         {
             id: 3,
             name: "Krzysztof Bosak",
-            club: "Konfederacja"
+            party: "Konfederacja",
+            constituency: 22,
+            province: "Śląsk",
+            voteCount: 77
         }
     ]
 });
