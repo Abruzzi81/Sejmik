@@ -1,4 +1,4 @@
-function createInMemoryRepositories(seed = {}) {
+function createInMemoryMoPRepository(seed = {}) {
     const state = {
         MoP_list: structuredClone(seed.MoP_list ?? [])
     };
@@ -11,4 +11,4 @@ function createInMemoryRepositories(seed = {}) {
     return { MoPRepository };
 }
 
-module.exports = { createInMemoryRepositories };
+module.exports = { createInMemoryMoPRepository };
