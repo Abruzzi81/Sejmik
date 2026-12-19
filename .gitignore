@@ -1,0 +1,8 @@
+# Zależności
+node_modules/
+
+# Pliki systemowe i edytorów
+.vscode/
+
+# Folder z informacjami projektowymi
+TODO/
