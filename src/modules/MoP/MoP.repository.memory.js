@@ -32,14 +32,17 @@ function createInMemoryMoPRepository(seed = {}) {
 
         async list({ party, constituency, province }) {
             const filtered = state.MoP_list.filter(m =>
-                ( party === undefined || m.party === party )  &&
-                ( constituency === undefined || m.constituency === constituency) &&
-                ( province === undefined || m.province === province )
+                (party === undefined || m.party === party) &&
+                (constituency === undefined || m.constituency === constituency) &&
+                (province === undefined || m.province === province)
             );
             return structuredClone(filtered);
         },
     };
-    return { MoPRepository };
+
+    const repositories = { MoPRepository };
+
+    return { repositories, runInTransaction: fn => fn(repositories) };
 }
 
 module.exports = { createInMemoryMoPRepository };
