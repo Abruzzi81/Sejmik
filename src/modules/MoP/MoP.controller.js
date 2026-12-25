@@ -4,20 +4,26 @@ function createMoPController(MoPService) {
     return {
 
         async create(req, res) {
-            const MoP = await MoPService.createMoP(req.validated.body);
-            res.status(201).location('/api/poslowie/${MoP.id}').json(toMoPResponse(MoP));
+            const mop = await MoPService.createMoP(req.validated.body);
+            res
+                .status(201)
+                .location(`/api/poslowie/${mop.id}`)
+                .json(toMoPResponse(mop));
         },
 
         async getById(req, res) {
-            const MoP = await MoPService.getMoP(req.validated.params.id);
-            res.json(toMoPResponse(MoP));
+            const mop = await MoPService.getMoP(req.validated.params.id);
+            res.json(toMoPResponse(mop));
         },
 
         async list(req, res) {
-            const MoP_list = await MoPService.listMoP(req.validated.query);
-            res.json(MoP_list.map(toMoPResponse));
+            const { items, meta } = await MoPService.listMoP(req.validated.query);
+            res.json({
+                items: items.map(toMoPResponse),
+                meta
+            });
         }
-    }
+    };
 }
 
 module.exports = { createMoPController };

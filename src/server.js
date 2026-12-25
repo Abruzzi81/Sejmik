@@ -1,35 +1,10 @@
+const db = require("./db/knex");
 const { createApp } = require("./app");
-const { createInMemoryMoPRepository } = require("./modules/MoP/MoP.repository.memory");
-const { createInMemoryPartyRepository } = require("./modules/parties/parties.reopository.memory")
 
-const { MoPRepository } = createInMemoryMoPRepository({
-    MoP_list: [
-        {
-            id: 1,
-            name: "Jarosław Kaczyński",
-            party: "PiS",
-            constituency: 1,
-            province: "Małopolska",
-            voteCount: 50
-        },
-        {
-            id: 2,
-            name: "Donald Tusk",
-            party: "PO",
-            constituency: 14,
-            province: "Wielkopolska",
-            voteCount: 40
-        },
-        {
-            id: 3,
-            name: "Krzysztof Bosak",
-            party: "Konfederacja",
-            constituency: 22,
-            province: "Śląsk",
-            voteCount: 77
-        }
-    ]
-});
+const { createKnexUnitOfWork } = require("./modules/MoP/MoP.repository.knex");
+
+const { createInMemoryPartyRepository } = require("./modules/parties/parties.repository.memory")
+
 
 const { partiesRepository } = createInMemoryPartyRepository({
     parties: [
@@ -56,6 +31,7 @@ const { partiesRepository } = createInMemoryPartyRepository({
     ]
 });
 
-const app = createApp({ MoPRepository, partiesRepository });
+const app = createApp(createKnexUnitOfWork(db));
 
-app.listen(process.env.PORT || 3000, () => console.log("Server running on http://localhost:3003"));
+const port = process.env.PORT || 3000;
+app.listen(port, () => console.log(`Server running on http://localhost:${port}`));

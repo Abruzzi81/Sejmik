@@ -11,19 +11,18 @@ const { createPartiesService } = require("./modules/parties/parties.service");
 const { createPartiesController } = require("./modules/parties/parties.controller");
 const { createPartiesRouter } = require("./modules/parties/parties.routes");
 
-function createApp({ MoPRepository, partiesRepository }) {
+function createApp({ runInTransaction, partiesRepository }) {
     const app = express();
 
     app.use(requestLogger);
     app.use(express.json());
 
-    const MoPService = createMoPService({ MoPRepository });
-    const MoPController = createMoPController(MoPService);
+    const MoPService = createMoPService({ runInTransaction });
 
     const partiesService = createPartiesService({ partiesRepository });
     const partiesController = createPartiesController(partiesService);
 
-    app.use("/api/poslowie", createMoPRouter(MoPController));
+    app.use("/api/poslowie", createMoPRouter(createMoPController(MoPService)));
     app.use("/api/partie", createPartiesRouter(partiesController));
 
     app.use(notFound);

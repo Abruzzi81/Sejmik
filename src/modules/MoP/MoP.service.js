@@ -1,22 +1,37 @@
 const { NotFoundError, ConflictError, ValidationError } = require("../../errors/AppError");
-const notFound = require("../../middleware/notFound");
 
-function createMoPService({ MoPRepository }) {
 
+function createMoPService({ runInTransaction }) {
     async function createMoP(input) {
-        return MoPRepository.create({ ...input });
+        return runInTransaction(async ({ mops }) => {
+            return mops.create({ ...input });
+        });
     }
 
     async function getMoP(id) {
-        const MoP = await MoPRepository.getById(id);
+        return runInTransaction(async ({ mops }) => {
+            const mop = await mops.getById(id);
 
-        if(!MoP) throw new NotFoundError("MoP");
+            if (!mop) throw new NotFoundError("MoP");
 
-        return MoP;
+            return mop;
+        });
     }
 
-    async function listMoP(filters) {
-        return MoPRepository.list(filters);
+    async function listMoP(query) {
+        return runInTransaction(async ({ mops }) => {
+            const { items, total } = await mops.list(query);
+
+            return {
+                items,
+                meta: {
+                    page: query.page,
+                    limit: query.limit,
+                    total,
+                    totalPages: Math.ceil(total / query.limit)
+                }
+            };
+        });
     }
 
     return { createMoP, getMoP, listMoP };

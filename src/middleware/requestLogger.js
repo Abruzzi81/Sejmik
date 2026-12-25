@@ -8,8 +8,7 @@ function requestLogger(req, res, next) {
 
     res.on("finish", () => {
         const ms = Number(process.hrtime.bigint() - start) / 1e6;
-        console.log(`[${req.id}] ${req.method} ${req.originalUrl} -> $
-{res.statusCode} (${ms.toFixed(1)} ms)`);
+        console.log(`[${req.id}] ${req.method} ${req.originalUrl} -> ${res.statusCode} (${ms.toFixed(1)} ms)`);
     });
     next();
 }
