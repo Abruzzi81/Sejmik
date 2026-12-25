@@ -5,7 +5,14 @@
   "main": "src/server.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node src/server.js"
+    "start": "node src/server.js",
+    
+    "dev:local": "node --env-file=.env.local --watch src/server.js",
+    "migrate:local": "node --env-file=.env.local ./node_modules/.bin/knex migrate:latest",
+    "seed:local": "node --env-file=.env.local ./node_modules/.bin/knex seed:run",
+    "docker:up": "docker compose up -d --build",
+    "docker:db": "docker compose stop backend && docker compose up -d database",
+    "docker:migrate": "docker compose exec backend npx knex migrate:latest"
   },
   "repository": {
     "type": "git",
@@ -21,6 +28,8 @@
   "homepage": "https://github.com/Abruzzi81/Sejmik#readme",
   "dependencies": {
     "express": "^5.3.0",
+    "knex": "^3.3.0",
+    "pg": "^8.23.1",
     "zod": "^4.6.7"
   }
 }

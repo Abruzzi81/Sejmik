@@ -58,4 +58,4 @@ const { partiesRepository } = createInMemoryPartyRepository({
 
 const app = createApp({ MoPRepository, partiesRepository });
 
-app.listen(3003, () => console.log("Server running on http://localhost:3003"));
+app.listen(process.env.PORT || 3000, () => console.log("Server running on http://localhost:3003"));
