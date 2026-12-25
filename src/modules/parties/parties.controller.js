@@ -6,7 +6,7 @@ function createPartiesController(partiesService) {
         async create(req, res) {
             const party = await partiesService.createParty(req.validated.body);
             res.status(201)
-                .location('/api/parties/${party.id}')
+                .location(`/api/parties/${party.id}`)
                 .json(toPartyResponse(party));
         },
 

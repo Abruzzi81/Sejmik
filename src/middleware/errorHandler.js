@@ -18,6 +18,27 @@ function errorHandler(err, req, res, next) {
             }
         });
     }
+
+    if (err.code === "23505") {
+        return res.status(409).json({
+            error: { 
+                code: "UNIQUE_VIOLATION",
+                message: "Resource already exists", 
+                requestId: req.id 
+            }
+        })
+    }
+
+    if (err.code === "23503") {
+        return res.status(409).json({
+            error: {
+                code: "FOREIGN_KEY_VIOLATION",
+                message: "Foreign key not exists",
+                requestId: req.id
+            }
+        })
+    }
+
     console.error(`[${req.id}]`, err);
     res.status(500).json({
         error: {
