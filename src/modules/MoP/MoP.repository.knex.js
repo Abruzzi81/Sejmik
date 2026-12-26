@@ -2,7 +2,7 @@ const SORT_COLUMNS = {
     id: "id"
 };
 
-function toMoP(row) {
+function toMop(row) {
     if (!row) return null;
     return {
         id: row.id,
@@ -14,17 +14,17 @@ function toMoP(row) {
     };
 }
 
-function createKnexRepositories(db) {
+function createMopsRepository(db) {
     const mops = {
         async create({ name, party, constituency, province, voteCount = 0 }) {
             const [row] = await db("mops")
                 .insert({ name, party, constituency, province, vote_count: voteCount })
                 .returning("*");
-            return toMoP(row);
+            return toMop(row);
         },
 
         async getById(id) {
-            return toMoP(await db("mops").where({ id }).first());
+            return toMop(await db("mops").where({ id }).first());
         },
 
         async list({ party, constituency, province, page = 1, limit = 20, sort = "" } = {}) {
@@ -49,7 +49,7 @@ function createKnexRepositories(db) {
                 base.clone().count({ count: "*" }).first()
             ]);
 
-            return { items: rows.map(toMoP), total: Number(countRow?.count ?? 0) };
+            return { items: rows.map(toMop), total: Number(countRow?.count ?? 0) };
         }
     }
 
@@ -59,8 +59,8 @@ function createKnexRepositories(db) {
 function createKnexUnitOfWork(db) {
     return {
         runInTransaction: fn => db.transaction(trx =>
-            fn(createKnexRepositories(trx)))
+            fn(createMopsRepository(trx)))
     };
 }
 
-module.exports = { createKnexRepositories, createKnexUnitOfWork };
+module.exports = { createMopsRepository, createKnexUnitOfWork };

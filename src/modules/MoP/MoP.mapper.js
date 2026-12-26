@@ -1,4 +1,4 @@
-function toMoPResponse(MoP) {
+function toMopResponse(MoP) {
     return {
         id: MoP.id,
         name: MoP.name,
@@ -8,4 +8,4 @@ function toMoPResponse(MoP) {
         voteCount: MoP.voteCount
     };
 }
-module.exports = { toMoPResponse };
+module.exports = { toMopResponse };

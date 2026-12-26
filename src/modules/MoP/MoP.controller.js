@@ -1,6 +1,6 @@
-const { toMoPResponse } = require("./MoP.mapper");
+const { toMopResponse } = require("./MoP.mapper");
 
-function createMoPController(MoPService) {
+function createMopsController(MoPService) {
     return {
 
         async create(req, res) {
@@ -8,22 +8,22 @@ function createMoPController(MoPService) {
             res
                 .status(201)
                 .location(`/api/poslowie/${mop.id}`)
-                .json(toMoPResponse(mop));
+                .json(toMopResponse(mop));
         },
 
         async getById(req, res) {
             const mop = await MoPService.getMoP(req.validated.params.id);
-            res.json(toMoPResponse(mop));
+            res.json(toMopResponse(mop));
         },
 
         async list(req, res) {
             const { items, meta } = await MoPService.listMoP(req.validated.query);
             res.json({
-                items: items.map(toMoPResponse),
+                items: items.map(toMopResponse),
                 meta
             });
         }
     };
 }
 
-module.exports = { createMoPController };
+module.exports = { createMopsController };

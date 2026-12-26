@@ -2,7 +2,7 @@ const { Router } = require("express");
 const validate = require("../../middleware/validate");
 const { idParams, createMoPBody, listMoPQuery } = require("./MoP.schemas");
 
-function createMoPRouter(controller) {
+function createMopRouter(controller) {
     const router = Router();
 
     router.get("/", validate({ query: listMoPQuery }), controller.list);
@@ -11,4 +11,4 @@ function createMoPRouter(controller) {
 
     return router;
 }
-module.exports = { createMoPRouter };
+module.exports = { createMopRouter };

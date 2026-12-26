@@ -1,14 +1,14 @@
 const { NotFoundError, ConflictError, ValidationError } = require("../../errors/AppError");
 
 
-function createMoPService({ runInTransaction }) {
-    async function createMoP(input) {
+function createMopsService({ runInTransaction }) {
+    async function createMop(input) {
         return runInTransaction(async ({ mops }) => {
             return mops.create({ ...input });
         });
     }
 
-    async function getMoP(id) {
+    async function getMop(id) {
         return runInTransaction(async ({ mops }) => {
             const mop = await mops.getById(id);
 
@@ -18,7 +18,7 @@ function createMoPService({ runInTransaction }) {
         });
     }
 
-    async function listMoP(query) {
+    async function listMop(query) {
         return runInTransaction(async ({ mops }) => {
             const { items, total } = await mops.list(query);
 
@@ -34,7 +34,7 @@ function createMoPService({ runInTransaction }) {
         });
     }
 
-    return { createMoP, getMoP, listMoP };
+    return { createMop, getMop, listMop };
 }
 
-module.exports = { createMoPService };
+module.exports = { createMopsService };

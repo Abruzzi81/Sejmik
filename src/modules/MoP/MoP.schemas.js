@@ -4,7 +4,7 @@ const idParams = z.object({
     id: z.coerce.number().int().positive()
 });
 
-const createMoPBody = z.object({
+const createMopBody = z.object({
     name: z.string().trim().min(3).max(100),
     party: z.string().trim().min(2).max(100),
     constituency: z.number().int().positive().max(41),
@@ -12,7 +12,7 @@ const createMoPBody = z.object({
     voteCount: z.number().int().nonnegative()
 }).strict();
 
-const listMoPQuery = z.object({
+const listMopQuery = z.object({
     party: z.string().trim().min(3).max(100).optional(),
     constituency: z.coerce.number().int().positive().max(41).optional(),
     province: z.string().trim().min(3).max(100).optional(),
@@ -21,4 +21,4 @@ const listMoPQuery = z.object({
     page: z.coerce.number().int().min(1).default(1)
 });
 
-module.exports = { idParams, createMoPBody, listMoPQuery };
+module.exports = { idParams, createMopBody, listMopQuery };
