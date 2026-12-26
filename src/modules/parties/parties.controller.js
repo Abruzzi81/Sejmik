@@ -17,7 +17,10 @@ function createPartiesController(partiesService) {
 
         async list(req, res) {
             const parties = await partiesService.listParties(req.validated.query);
-            res.json(parties.map(toPartyResponse));
+            res.json({
+                data: parties.items,
+                meta: parties.meta
+            });
         },
 
         async changeStatus(req, res) {

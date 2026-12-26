@@ -3,26 +3,30 @@ const requestLogger = require("./middleware/requestLogger");
 const notFound = require("./middleware/notFound");
 const errorHandler = require("./middleware/errorHandler");
 
-const { createMoPService } = require("./modules/MoP/MoP.service");
-const { createMoPController } = require("./modules/MoP/MoP.controller");
-const { createMoPRouter } = require("./modules/MoP/MoP.routes");
+const { createMopsService } = require("./modules/MoP/MoP.service");
+const { createMopsController } = require("./modules/MoP/MoP.controller");
+const { createMopRouter } = require("./modules/MoP/MoP.routes");
 
 const { createPartiesService } = require("./modules/parties/parties.service");
 const { createPartiesController } = require("./modules/parties/parties.controller");
 const { createPartiesRouter } = require("./modules/parties/parties.routes");
 
-function createApp({ runInTransaction, partiesRepository }) {
+function createApp({ runInTransaction }) {
     const app = express();
 
     app.use(requestLogger);
     app.use(express.json());
 
-    const MoPService = createMoPService({ runInTransaction });
+    // Services
+    const mopService = createMopsService({ runInTransaction });
+    const partiesService = createPartiesService({ runInTransaction });
 
-    const partiesService = createPartiesService({ partiesRepository });
+    // Controllers
+    const mopController = createMopsController(mopService);
     const partiesController = createPartiesController(partiesService);
 
-    app.use("/api/poslowie", createMoPRouter(createMoPController(MoPService)));
+    // Routes
+    app.use("/api/poslowie", createMopRouter(mopController));
     app.use("/api/partie", createPartiesRouter(partiesController));
 
     app.use(notFound);

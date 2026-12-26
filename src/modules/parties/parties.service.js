@@ -1,31 +1,48 @@
+const { limit } = require("../../db/knex");
 const { NotFoundError, ConflictError, ValidationError } = require("../../errors/AppError");
 
-function createPartiesService({ partiesRepository }) {
+function createPartiesService({ runInTransaction }) {
 
     async function createParty(input) {
-        return partiesRepository.create( { ...input } );
+        return runInTransaction(async ({ parties }) => {
+            return parties.create({ ...input });
+        });
     }
 
     async function getParty(id) {
-        const party = await partiesRepository.findById(id);
+        return runInTransaction(async ({ parties }) => {
+            const party = await parties.getById(id);
 
-        if (!party) throw new NotFoundError("Party");
+            if (!party) throw new NotFoundError("Party");
 
-        return party;
+            return party;
+        });
     }
 
-    async function listParties(filters = {}) {
-        return partiesRepository.list(filters);
+    async function listParties(query) {
+        return runInTransaction(async ({ parties }) => {
+            const { items, total } = await parties.list(query);
+
+            return {
+                items,
+                meta: {
+                    page: query.page,
+                    limit: query.limit,
+                    total,
+                    totalPages: Math.ceil(total / query.limit)
+                }
+            };
+        });
     }
 
     async function changeStatus(id, status) {
-        const party = await partiesRepository.findById(id);
+        return runInTransaction(async ({ parties }) => {
+            const party = await parties.lockById(id);
 
-        if(!party) throw new NotFoundError("Party");
+            if (!party) throw new NotFoundError("Party");
 
-        party.status = status;
-
-        return partiesRepository.updateStatus(id, status);
+            return parties.updateStatus(id, status);
+        });
     }
 
 
