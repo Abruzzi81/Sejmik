@@ -6,14 +6,14 @@ const idParams = z.object({
 
 const createMopBody = z.object({
     name: z.string().trim().min(3).max(100),
-    party: z.string().trim().min(2).max(100),
-    constituency: z.number().int().positive().max(41),
+    partyId: z.coerce.number().int().positive(),
+    constituency: z.coerce.number().int().positive().max(41),
     province: z.string().trim().min(3).max(100),
-    voteCount: z.number().int().nonnegative()
+    voteCount: z.coerce.number().int().nonnegative()
 }).strict();
 
 const listMopQuery = z.object({
-    party: z.string().trim().min(3).max(100).optional(),
+    partyId: z.coerce.number().int().positive().optional(),
     constituency: z.coerce.number().int().positive().max(41).optional(),
     province: z.string().trim().min(3).max(100).optional(),
     limit: z.coerce.number().int().min(1).max(100).default(20),

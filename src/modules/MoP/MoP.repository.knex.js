@@ -7,7 +7,7 @@ function toMop(row) {
     return {
         id: row.id,
         name: row.name,
-        party: row.party,
+        partyId: row.party_id,
         constituency: row.constituency,
         province: row.province,
         voteCount: row.vote_count
@@ -16,9 +16,15 @@ function toMop(row) {
 
 function createMopsRepository(db) {
     const mops = {
-        async create({ name, party, constituency, province, voteCount = 0 }) {
+        async create({ name, partyId, constituency, province, voteCount = 0 }) {
             const [row] = await db("mops")
-                .insert({ name, party, constituency, province, vote_count: voteCount })
+                .insert({
+                    name,
+                    party_id: partyId,
+                    constituency, 
+                    province,
+                    vote_count: voteCount
+                })
                 .returning("*");
             return toMop(row);
         },
@@ -27,9 +33,10 @@ function createMopsRepository(db) {
             return toMop(await db("mops").where({ id }).first());
         },
 
-        async list({ party, constituency, province, page = 1, limit = 20, sort = "" } = {}) {
+        async list({ partyId, constituency, province, page = 1, limit = 20, sort = "" } = {}) {
             const base = db("mops").modify(qb => {
-                if (party) qb.where("party", party);
+                if (partyId !== undefined && partyId !== null) 
+                    qb.where("party_id", partyId);
                 if (constituency) qb.where("constituency", constituency);
                 if (province) qb.where("province", province);
             });
@@ -56,11 +63,4 @@ function createMopsRepository(db) {
     return { mops };
 }
 
-function createKnexUnitOfWork(db) {
-    return {
-        runInTransaction: fn => db.transaction(trx =>
-            fn(createMopsRepository(trx)))
-    };
-}
-
-module.exports = { createMopsRepository, createKnexUnitOfWork };
+module.exports = { createMopsRepository };

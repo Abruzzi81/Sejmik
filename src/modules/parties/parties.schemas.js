@@ -9,7 +9,7 @@ const idParams = z.object({
 const createPartyBody = z.object({
     name: z.string().trim().min(3).max(100),
     abbreviation: z.string().trim().min(2).max(45).optional(),
-    leader: z.string().trim().min(3).max(100),
+    leaderId: z.coerce.number().int().positive(),
     status: statusSchema.default('ACTIVE')
 }).strict();
 

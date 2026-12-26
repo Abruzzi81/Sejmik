@@ -3,7 +3,7 @@ function toPartyResponse(party) {
         id: party.id,
         name: party.name,
         abbreviation: party.abbreviation,
-        leader: party.leader,
+        leaderId: party.leaderId,
         status: party.status
     };
 }

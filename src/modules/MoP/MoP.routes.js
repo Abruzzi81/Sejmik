@@ -1,13 +1,13 @@
 const { Router } = require("express");
 const validate = require("../../middleware/validate");
-const { idParams, createMoPBody, listMoPQuery } = require("./MoP.schemas");
+const { idParams, createMopBody, listMopQuery } = require("./MoP.schemas");
 
 function createMopRouter(controller) {
     const router = Router();
 
-    router.get("/", validate({ query: listMoPQuery }), controller.list);
+    router.get("/", validate({ query: listMopQuery }), controller.list);
     router.get("/:id", validate({ params: idParams }), controller.getById);
-    router.post("/", validate({ body: createMoPBody }), controller.create);
+    router.post("/", validate({ body: createMopBody }), controller.create);
 
     return router;
 }

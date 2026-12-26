@@ -1,10 +1,10 @@
 const { toMopResponse } = require("./MoP.mapper");
 
-function createMopsController(MoPService) {
+function createMopsController(MopService) {
     return {
 
         async create(req, res) {
-            const mop = await MoPService.createMoP(req.validated.body);
+            const mop = await MopService.createMop(req.validated.body);
             res
                 .status(201)
                 .location(`/api/poslowie/${mop.id}`)
@@ -12,12 +12,12 @@ function createMopsController(MoPService) {
         },
 
         async getById(req, res) {
-            const mop = await MoPService.getMoP(req.validated.params.id);
+            const mop = await MopService.getMop(req.validated.params.id);
             res.json(toMopResponse(mop));
         },
 
         async list(req, res) {
-            const { items, meta } = await MoPService.listMoP(req.validated.query);
+            const { items, meta } = await MopService.listMop(req.validated.query);
             res.json({
                 items: items.map(toMopResponse),
                 meta

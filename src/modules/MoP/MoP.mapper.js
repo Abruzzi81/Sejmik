@@ -1,11 +1,11 @@
-function toMopResponse(MoP) {
+function toMopResponse(Mop) {
     return {
-        id: MoP.id,
-        name: MoP.name,
-        party: MoP.party,
-        constituency: MoP.constituency,
-        province: MoP.province,
-        voteCount: MoP.voteCount
+        id: Mop.id,
+        name: Mop.name,
+        partyId: Mop.partyId,
+        constituency: Mop.constituency,
+        province: Mop.province,
+        voteCount: Mop.voteCount
     };
 }
 module.exports = { toMopResponse };

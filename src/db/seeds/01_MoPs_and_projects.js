@@ -2,56 +2,70 @@
 exports.seed = async function (knex) {
   await knex.raw('TRUNCATE "mops", parties RESTART IDENTITY CASCADE')
 
-  await knex('mops').insert([
-    { 
+  await knex("parties").insert([
+    {
+      name: "Prawo i Sprawiedliwość",
+      abbreviation: "PiS",
+      status: "ACTIVE"
+    },
+    {
+      name: "Koalicja Obywatelska",
+      abbreviation: "PO",
+      status: "ACTIVE"
+    },
+    {
+      name: "Konfederacja",
+      status: "ACTIVE"
+    },
+  ]);
+
+  await knex("mops").insert([
+    {
       name: "Jarosław Kaczyński",
-      party: "Prawo i Sprawiedliwość",
+      party_id: 1,
       constituency: 11,
       province: "Wielkopolska",
       vote_count: 11
     },
-    { 
+    {
       name: "Donald Tusk",
-      party: "Koalicja Obywatelska",
+      party_id: 2,
       constituency: 21,
       province: "Mazowieckie",
       vote_count: 15
     },
-    { 
+    {
       name: "Krzysztof Bosak",
-      party: "Konfederacja",
+      party_id: 3,
       constituency: 33,
       province: "Pomorskie",
       vote_count: 25
     },
-    { 
+    {
       name: "Sławomir Mentzen",
-      party: "Konfederacja",
+      party_id: 3,
       constituency: 5,
       province: "Łódzkie",
       vote_count: 13
     }
   ]);
 
+  await knex("parties")
+    .where({ id: 1 })
+    .update({
+      leader_id: 1
+    });
 
-  await knex("parties").insert([
-    {
-      name: "Prawo i Sprawiedliwość",
-      abbreviation: "PiS",
-      leader: "Jarosław Kaczyński",
-      status: "ACTIVE"
-    },
-    {
-      name: "Koalicja Obywatelska",
-      abbreviation: "PO",
-      leader: "Donald Tusk",
-      status: "ACTIVE"
-    },
-    {
-      name: "Konfederacja",
-      leader: "Krzysztof Bosak",
-      status: "ACTIVE"
-    },
-  ]);
+  await knex("parties")
+    .where({ id: 2 })
+    .update({
+      leader_id: 2
+    });
+
+  await knex("parties")
+    .where({ id: 3 })
+    .update({
+      leader_id: 3
+    });
 
 };

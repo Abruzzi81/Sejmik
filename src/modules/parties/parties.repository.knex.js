@@ -8,7 +8,7 @@ function toParty(row) {
         id: row.id,
         name: row.name,
         abbreviation: row.abbreviation,
-        leader: row.leader,
+        leaderId: row.leader_id,
         status: row.status
     };
 }
@@ -16,9 +16,14 @@ function toParty(row) {
 function createPartiesRepository(db) {
     const parties = {
 
-        async create({ name, abbreviation = null, leader, status = "ACTIVE" }) {
+        async create({ name, abbreviation = null, leaderId, status = "ACTIVE" }) {
             const [row] = await db("parties")
-                .insert({ name, abbreviation, leader, status })
+                .insert({ 
+                    name,
+                    abbreviation, 
+                    leader_id: leaderId, 
+                    status 
+                })
                 .returning("*");
             return toParty(row);
         },
@@ -72,11 +77,4 @@ function createPartiesRepository(db) {
     return { parties };
 }
 
-function createKnexUnitOfWork(db) {
-    return {
-        runInTransaction: fn => db.transaction(trx =>
-            fn(createPartiesRepository(trx)))
-    };
-}
-
-module.exports = { createPartiesRepository, createKnexUnitOfWork };
+module.exports = { createPartiesRepository };

@@ -4,15 +4,19 @@
   "description": "SEJMIK",
   "main": "src/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node src/server.js",
-    
+
     "dev:local": "node --env-file=.env.local --watch src/server.js",
     "migrate:local": "node --env-file=.env.local ./node_modules/.bin/knex migrate:latest",
     "seed:local": "node --env-file=.env.local ./node_modules/.bin/knex seed:run",
     "docker:up": "docker compose up -d --build",
     "docker:db": "docker compose stop backend && docker compose up -d database",
-    "docker:migrate": "docker compose exec backend npx knex migrate:latest"
+    "docker:migrate": "docker compose exec backend npx knex migrate:latest",
+  
+    "test": "jest --runInBand",
+    "test:unit": "jest tests/unit",
+    "test:integration": "jest --runInBand test/integration"
+
   },
   "repository": {
     "type": "git",
