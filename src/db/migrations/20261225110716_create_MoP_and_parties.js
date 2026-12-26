@@ -5,7 +5,7 @@ exports.up = async function (knex) {
         table.increments("id").primary();
         table.string("name", 100).notNullable();
         table.string("abbreviation", 45);
-        table.integer("leader_id");
+        table.integer("leader_id").nullable();
         table.string("status", 20).notNullable().defaultTo("ACTIVE");
 
         table.index(["status"]);

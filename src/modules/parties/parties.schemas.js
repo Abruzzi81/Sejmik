@@ -9,7 +9,6 @@ const idParams = z.object({
 const createPartyBody = z.object({
     name: z.string().trim().min(3).max(100),
     abbreviation: z.string().trim().min(2).max(45).optional(),
-    leaderId: z.coerce.number().int().positive(),
     status: statusSchema.default('ACTIVE')
 }).strict();
 
@@ -21,4 +20,15 @@ const changeStatusBody = z.object({
     status: statusSchema
 }).strict();
 
-module.exports = { idParams, statusSchema, createPartyBody, listPartiesQuery, changeStatusBody };
+const changeLeaderBody = z.object({
+    leaderId: z.coerce.number().int().positive()
+})
+
+module.exports = { 
+    idParams, 
+    statusSchema, 
+    createPartyBody, 
+    listPartiesQuery, 
+    changeStatusBody,
+    changeLeaderBody
+};

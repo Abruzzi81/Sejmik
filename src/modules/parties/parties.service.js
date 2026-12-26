@@ -45,8 +45,29 @@ function createPartiesService({ runInTransaction }) {
         });
     }
 
+    async function changeLeader(partyId, leaderId) {
+        return runInTransaction(async ({ parties, mops }) => {
 
-    return { createParty, getParty, listParties, changeStatus };
+            const party = await parties.getById(partyId);
+
+            if(!party) throw new NotFoundError("Party");
+
+            const leader = await mops.lockById(leaderId);
+
+            if(!leader) throw new NotFoundError("MoP");
+
+            if (leader.partyId !== partyId) {
+                throw new ValidationError(
+                    `Chosen mop is not a member of party ${party.name}`
+                );
+            }
+
+            return parties.updateLeader(partyId, leaderId);
+        });
+    }
+
+
+    return { createParty, getParty, listParties, changeStatus, changeLeader };
 }
 
 module.exports = { createPartiesService };

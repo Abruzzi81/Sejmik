@@ -16,13 +16,12 @@ function toParty(row) {
 function createPartiesRepository(db) {
     const parties = {
 
-        async create({ name, abbreviation = null, leaderId, status = "ACTIVE" }) {
+        async create({ name, abbreviation = null, status = "ACTIVE" }) {
             const [row] = await db("parties")
-                .insert({ 
+                .insert({
                     name,
-                    abbreviation, 
-                    leader_id: leaderId, 
-                    status 
+                    abbreviation,
+                    status
                 })
                 .returning("*");
             return toParty(row);
@@ -33,7 +32,7 @@ function createPartiesRepository(db) {
         },
 
         async lockById(id) {
-            return toParty( await db("parties")
+            return toParty(await db("parties")
                 .where({ id })
                 .forUpdate()
                 .first()
@@ -41,7 +40,7 @@ function createPartiesRepository(db) {
         },
 
         async list({ status, page = 1, limit = 20, sort = "" } = {}) {
-            
+
             const base = db("parties").modify(qb => {
                 if (status) qb.where("status", status);
             });
@@ -65,12 +64,21 @@ function createPartiesRepository(db) {
         },
 
         async updateStatus(id, status) {
-            const [updated] = await db("parties")
+            const [row] = await db("parties")
                 .where({ id })
                 .update({ status })
                 .returning("*");
 
-            return toParty(updated);
+            return toParty(row);
+        },
+
+        async updateLeader(partyId, leaderId) {
+            const [row] = await db("parties")
+                .where({ id: partyId })
+                .update({ leader_id: leaderId })
+                .returning("*");
+
+            return toParty(row);
         }
     };
 

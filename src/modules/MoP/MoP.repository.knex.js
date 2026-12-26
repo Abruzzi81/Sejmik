@@ -21,7 +21,7 @@ function createMopsRepository(db) {
                 .insert({
                     name,
                     party_id: partyId,
-                    constituency, 
+                    constituency,
                     province,
                     vote_count: voteCount
                 })
@@ -33,9 +33,17 @@ function createMopsRepository(db) {
             return toMop(await db("mops").where({ id }).first());
         },
 
+        async lockById(id) {
+            return toMop(await db("mops")
+                .where({ id })
+                .forUpdate()
+                .first()
+            );
+        },
+
         async list({ partyId, constituency, province, page = 1, limit = 20, sort = "" } = {}) {
             const base = db("mops").modify(qb => {
-                if (partyId !== undefined && partyId !== null) 
+                if (partyId !== undefined && partyId !== null)
                     qb.where("party_id", partyId);
                 if (constituency) qb.where("constituency", constituency);
                 if (province) qb.where("province", province);

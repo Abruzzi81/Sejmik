@@ -26,6 +26,15 @@ function createPartiesController(partiesService) {
         async changeStatus(req, res) {
             const party = await partiesService.changeStatus(req.validated.params.id,
                 req.validated.body.status);
+
+            res.json(toPartyResponse(party));
+        },
+
+        async changeLeader(req, res) {
+            const party = await partiesService.changeLeader(
+                req.validated.params.id,
+                req.validated.body.leaderId);
+
             res.json(toPartyResponse(party));
         }
     };
