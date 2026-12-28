@@ -108,15 +108,57 @@ describe("PartiesController", () => {
 
             partiesService.listParties.mockResolvedValue(parties);
 
-            // ACT
+            // Act
             await controller.list(req, res);
 
-            // ASSERT
+            // Assert
             expect(partiesService.listParties).toHaveBeenCalledWith(req.validated.query);
             expect(res.json).toHaveBeenCalledWith({
                 data: [party],
                 meta: parties.meta
             });
+        });
+    });
+
+    describe("changeStatus", () => {
+        test("Should change party status", async () => {
+            // Arrange
+            const updatedParty = {
+                ...party,
+                status: "INACTIVE"
+            }
+            req.validated.params.id = 1;
+            req.validated.body.status = "INACTIVE";
+
+            partiesService.changeStatus.mockResolvedValue(updatedParty);
+
+            // Act
+            await controller.changeStatus(req, res);
+
+            // Assert
+            expect(partiesService.changeStatus).toHaveBeenCalledWith(1, "INACTIVE");
+            expect(res.json).toHaveBeenCalledWith(updatedParty);
+        });
+    });
+
+    describe("changeLeader", () => {
+        test("Should change leader of the party", async () => {
+            // Arrange
+            const updatedParty = {
+                ...party,
+                leaderId: 2
+            };
+            req.validated.params.id = 1;
+            req.validated.body.leaderId = 2;
+
+            partiesService.changeLeader.mockResolvedValue(updatedParty);
+
+            // Act
+            await controller.changeLeader(req, res);
+
+            // Assert
+            expect(partiesService.changeLeader).toHaveBeenCalledWith(1, 2);
+            expect(res.json).toHaveBeenCalledWith(updatedParty);
         });
     });
 });
