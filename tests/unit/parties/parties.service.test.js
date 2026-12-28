@@ -1,4 +1,4 @@
-const { NotFoundError } = require("../../../src/errors/AppError");
+const { NotFoundError, ValidationError } = require("../../../src/errors/AppError");
 const { createPartiesService } = require("../../../src/modules/parties/parties.service");
 
 describe("PartiesService", () => {
@@ -89,6 +89,59 @@ describe("PartiesService", () => {
         });
     });
 
+    describe("listParties", () => {
+        test("Should return paginated parties with calculated metadata", async () => {
+            // Arrange
+            const query = { page: 2, limit: 5 };
+            const items = [
+                { id: 1, name: "Party 1" },
+                { id: 2, name: "Party 2" }
+            ]
+            const total = 7;
+
+            partiesRepository.list.mockResolvedValue({ items, total });
+
+            // Act
+            const result = await service.listParties(query);
+
+            // Assert
+            expect(result).toEqual({
+                items,
+                meta: {
+                    page: 2,
+                    limit: 5,
+                    total: 7,
+                    totalPages: 2
+                }
+            });
+            expect(runInTransaction).toHaveBeenCalledTimes(1);
+            expect(partiesRepository.list).toHaveBeenCalledWith(query);
+        });
+
+        test("Should return empty items and 0 totalPages when no parties exists", async () => {
+            // Arrange
+            const query = { page: 1, limit: 5 };
+            const items = [];
+            const total = 0;
+
+            partiesRepository.list.mockResolvedValue({ items, total });
+
+            // Act
+            const result = await service.listParties(query);
+
+            // Assert
+            expect(result).toEqual({
+                items,
+                meta: {
+                    page: 1,
+                    limit: 5,
+                    total: 0,
+                    totalPages: 0
+                }
+            });
+        });
+    });
+
     describe("changeStatus", () => {
         test("Should change party status", async () => {
             // Arrange
@@ -125,6 +178,8 @@ describe("PartiesService", () => {
 
             // Act & Assert
             await expect(service.changeStatus(1, "INACTIVE")).rejects.toThrow(NotFoundError);
+            expect(partiesRepository.updateStatus)
+                .not.toHaveBeenCalled();
         });
     });
 
@@ -150,7 +205,7 @@ describe("PartiesService", () => {
                 constituency: 1,
                 province: "Prowincja",
                 voteCount: 0
-            }
+            };
 
             partiesRepository.getById.mockResolvedValue(party);
             mopsRepository.lockById.mockResolvedValue(mop);
@@ -175,6 +230,8 @@ describe("PartiesService", () => {
 
             // Act & Assert
             await expect(service.changeLeader(1, 1)).rejects.toThrow(NotFoundError);
+            expect(partiesRepository.updateLeader)
+                .not.toHaveBeenCalled();
         });
 
         test("Should throw error when mop does not exists", async () => {
@@ -191,6 +248,35 @@ describe("PartiesService", () => {
 
             // Act & Assert
             await expect(service.changeLeader(1, 1)).rejects.toThrow(NotFoundError);
+            expect(partiesRepository.updateLeader)
+                .not.toHaveBeenCalled();
+        });
+
+        test("Should throw error when mop is not a member of the party", async () => {
+            // Arrange
+            const party = {
+                id: 1,
+                name: "Test Party",
+                leaderId: null,
+                status: "ACTIVE"
+            };
+
+            const mop = {
+                id: 1,
+                name: "Member",
+                partyId: 2,
+                constituency: 1,
+                province: "Prowincja",
+                voteCount: 0
+            };
+
+            partiesRepository.getById.mockResolvedValue(party);
+            mopsRepository.lockById.mockResolvedValue(mop);
+
+            // Act & Assert
+            await expect(service.changeLeader(1, 1)).rejects.toThrow(ValidationError);
+            expect(partiesRepository.updateLeader)
+                .not.toHaveBeenCalled();
         });
     });
 })
