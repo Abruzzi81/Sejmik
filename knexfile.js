@@ -1,6 +1,6 @@
 try {
     if (!process.env.DATABASE_URL) {
-        process.loadEnvFile('.env.local');
+        process.loadEnvFile('config/.env.local');
     }
 } catch {
     // Brak .env.local jest OK, jeśli zmienne są już w środowisku

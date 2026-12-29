@@ -5,15 +5,19 @@
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
-    "dev:local": "node --env-file=.env.local --watch src/server.js",
-    "migrate:local": "node --env-file=.env.local ./node_modules/.bin/knex migrate:latest",
-    "seed:local": "node --env-file=.env.local ./node_modules/.bin/knex seed:run",
+    "dev:local": "node --env-file=config/.env.local --watch src/server.js",
+    "migrate:local": "node --env-file=config/.env.local ./node_modules/.bin/knex migrate:latest",
+    "seed:local": "node --env-file=config/.env.local ./node_modules/.bin/knex seed:run",
     "docker:up": "docker compose up -d --build",
     "docker:db": "docker compose stop backend && docker compose up -d database",
     "docker:migrate": "docker compose exec backend npx knex migrate:latest",
+    
+    
     "test": "jest --runInBand",
     "test:unit": "jest tests/unit",
-    "test:integration": "jest --runInBand test/integration"
+    "test:integration": "node --env-file=config/.env.test ./node_modules/jest/bin/jest.js --runInBand",
+    "migrate:test": "node --env-file=config/.env.test ./node_modules/knex/bin/cli.js migrate:latest",
+    "seed:test": "node --env-file=config/.env.test ./node_modules/knex/bin/cli.js seed:run"
   },
   "repository": {
     "type": "git",
@@ -34,6 +38,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/jest": "^30.0.0"
+    "@types/jest": "^30.0.0",
+    "supertest": "^7.3.2"
   }
 }

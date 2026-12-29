@@ -9,6 +9,7 @@ TODO/
 node_modules/
 
 # Pliki konfiguracyjne
-.env
-.env.local
-.env.docker
+config/.env
+config/.env.local
+config/.env.docker
+config/.env.test
