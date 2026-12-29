@@ -26,8 +26,8 @@ function createApp({ runInTransaction }) {
     const partiesController = createPartiesController(partiesService);
 
     // Routes
-    app.use("/api/poslowie", createMopRouter(mopController));
-    app.use("/api/partie", createPartiesRouter(partiesController));
+    app.use("/api/mops", createMopRouter(mopController));
+    app.use("/api/parties", createPartiesRouter(partiesController));
 
     app.use(notFound);
     app.use(errorHandler);
