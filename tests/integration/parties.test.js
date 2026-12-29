@@ -26,7 +26,7 @@ describe("Parties API - integration tests", () => {
     })
 
 
-    describe("POST /api/partie", () => {
+    describe("POST /api/parties", () => {
         test("Should create a party and save it in database", async () => {
             // Arrange
             const input = {
@@ -91,7 +91,7 @@ describe("Parties API - integration tests", () => {
             const response = await request(app)
                 .post("/api/parties")
                 .send(input);
-            
+
             // Assert
             expect(response.status).toBe(400);
             expect(response.body.error.details).toEqual(
@@ -101,6 +101,55 @@ describe("Parties API - integration tests", () => {
                     })
                 ])
             );
+        })
+    });
+
+    describe("GET /api/parties/:id", () => {
+        test("Should return party by id", async () => {
+            // Arrange
+            const createResponse = await request(app)
+                .post("/api/parties")
+                .send({
+                    name: "Test Party"
+                });
+
+            expect(createResponse.status).toBe(201);
+
+            const partyId = createResponse.body.id;
+
+            // Act
+            const response = await request(app)
+                .get(`/api/parties/${partyId}`);
+
+            // Assert
+            expect(response.status).toBe(200);
+            expect(response.body).toEqual({
+                id: partyId,
+                name: "Test Party",
+                abbreviation: null,
+                leaderId: null,
+                status: "ACTIVE"
+            });
+
+        });
+
+        test("Should return NotFound", async () => {
+            // Act
+            const response = await request(app)
+                .get("/api/get/99999");
+
+            // Assert
+            expect(response.status).toBe(404);
+
+        });
+
+        test("Should return BadRequeest for invalid ID", async () => {
+            // Act
+            const response = await request(app)
+                .get("/api/parties/abc");
+
+            // Assert
+            expect(response.status).toBe(400);
         })
     });
 });
