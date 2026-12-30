@@ -6,7 +6,7 @@ const idParams = z.object({
 
 const createMopBody = z.object({
     name: z.string().trim().min(3).max(100),
-    partyId: z.coerce.number().int().positive(),
+    partyId: z.coerce.number().int().positive().optional(),
     constituency: z.coerce.number().int().positive().max(41),
     province: z.string().trim().min(3).max(100),
     voteCount: z.coerce.number().int().nonnegative()
