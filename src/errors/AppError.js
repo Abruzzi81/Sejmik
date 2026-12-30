@@ -1,5 +1,5 @@
 class AppError extends Error {
-    constructor(message, statusCode, code, details) {
+    constructor(message, statusCode, code, details = null) {
         super(message);
         this.name = this.constructor.name;
         this.statusCode = statusCode;
