@@ -367,7 +367,7 @@ describe("Parties API - integration tests", () => {
             expect(savedParty.leader_id).toBe(mopId);
         });
 
-        test("Should return ValidationError because of wrong leader_ip type", async () => {
+        test("Should return ValidationError because of wrong leader_id type", async () => {
             // Arrange
             const createPartyResponse = await request(app)
                 .post("/api/parties")
@@ -402,7 +402,7 @@ describe("Parties API - integration tests", () => {
             expect(getResponse.body.leaderId).toBe(null);
         });
 
-        test("Should return NotFound error", async () => {
+        test("Should return NotFound error because party does not exist", async () => {
             const createPartyResponse = await request(app)
                 .post("/api/parties")
                 .send({
