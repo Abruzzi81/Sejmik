@@ -13,7 +13,7 @@
     "docker:migrate": "docker compose exec backend npx knex migrate:latest",
     "test": "jest --runInBand",
     "test:unit": "jest tests/unit",
-    "test:integration": "node --env-file=config/.env.test ./node_modules/jest/bin/jest.js tests/integration --runInBand",
+    "test:integration": "node --env-file=config/.env.test ./node_modules/jest/bin/jest.js --runInBand",
     "migrate:test": "node --env-file=config/.env.test ./node_modules/knex/bin/cli.js migrate:latest"
   },
   "repository": {
