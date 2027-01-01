@@ -99,10 +99,11 @@ describe("Mops API - integration tests", () => {
             );
         });
 
-        test("Should return ValidationError because of non positive voteCount", async () => {
+        test("Should return ValidationErrors because of wrong input", async () => {
             // Arrange
+            // Wrong name, voteCount
             const input = {
-                name: "Test mop",
+                name: "",
                 constituency: 42,
                 province: "Far far away",
                 voteCount: -10
@@ -119,6 +120,9 @@ describe("Mops API - integration tests", () => {
                 expect.arrayContaining([
                     expect.objectContaining({
                         field: "voteCount"
+                    }),
+                    expect.objectContaining({
+                        field: "name" 
                     })
                 ])
             );
