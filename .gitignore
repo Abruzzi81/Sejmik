@@ -1,15 +1,21 @@
 # Zależności
 node_modules/
+**/node_modules/
 
 # Pliki systemowe i edytorów
 .vscode/
 
 # Folder z informacjami projektowymi
 TODO/
-node_modules/
 
 # Pliki konfiguracyjne
-config/.env
-config/.env.local
-config/.env.docker
-config/.env.test
+**/config/.env
+*/config/.env.
+!.env.example
+
+# Wyniki budowania frontendu
+**/dist/
+**/build/
+
+# Raporty testów
+**/coverage/
