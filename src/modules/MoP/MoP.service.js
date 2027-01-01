@@ -1,9 +1,16 @@
+const { partitionBy } = require("../../db/knex");
 const { NotFoundError, ConflictError, ValidationError } = require("../../errors/AppError");
 
 
 function createMopsService({ runInTransaction }) {
     async function createMop(input) {
-        return runInTransaction(async ({ mops }) => {
+        return runInTransaction(async ({ mops, parties }) => {
+
+            if (input.partyId !== null && input.partyId !== undefined) {
+                const party = await parties.lockById(input.partyId);
+                if (!party) throw new NotFoundError("Party");
+            }
+
             return mops.create({ ...input });
         });
     }
