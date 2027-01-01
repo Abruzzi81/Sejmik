@@ -19,7 +19,7 @@ function createMopsController(MopService) {
         async list(req, res) {
             const { items, meta } = await MopService.listMop(req.validated.query);
             res.json({
-                items: items.map(toMopResponse),
+                data: items.map(toMopResponse),
                 meta
             });
         }

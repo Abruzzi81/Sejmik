@@ -178,8 +178,8 @@ describe("Parties API - integration tests", () => {
 
             // Assert
             expect(response.status).toBe(200);
-            expect(response.body.data).toHaveLength(2);
-            expect(response.body.data).toEqual(
+            expect(response.body.items).toHaveLength(2);
+            expect(response.body.items).toEqual(
                 expect.arrayContaining([
                     expect.objectContaining({
                         name: "Party 1"
